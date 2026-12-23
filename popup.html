@@ -9,6 +9,7 @@
       --accent-green: #10b981;
       --accent-red: #ef4444;
       --accent-blue: #3b82f6;
+      --accent-amber: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
@@ -54,6 +55,21 @@
       color: var(--accent-green);
     }
 
+    .badge-status.paused {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+    }
+
+    .badge-status.cap-reached {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--accent-red);
+    }
+
+    .badge-status.off-page {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+    }
+
     .dot {
       width: 6px;
       height: 6px;
@@ -92,6 +108,40 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
+    }
+
+    .sub-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sub-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .sub-stat-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .sub-stat-divider {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .sub-stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-left: 2px;
     }
 
     .controls {
@@ -187,6 +237,18 @@
   <div class="stats-card">
     <div id="clickCount" class="stat-number">0</div>
     <div class="stat-label">Interests Shared</div>
+    <div class="sub-stats">
+      <div class="sub-stat">
+        <span id="dailyCount" class="sub-stat-value">0</span>
+        <span class="sub-stat-divider">/</span>
+        <span id="dailyCap" class="sub-stat-value">50</span>
+        <span class="sub-stat-label">Today</span>
+      </div>
+      <div class="sub-stat">
+        <span id="queuedCount" class="sub-stat-value">0</span>
+        <span class="sub-stat-label">Queued</span>
+      </div>
+    </div>
   </div>
 
   <div class="speed-select">
